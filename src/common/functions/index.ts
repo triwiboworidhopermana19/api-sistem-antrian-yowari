@@ -1,1 +1,1 @@
-export { randomString } from './random-string';
+export { randomString, prefixRandomString } from './random-string';
