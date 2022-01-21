@@ -1,0 +1,341 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum Status {
+  A
+  B
+}
+
+enum JenisKelamin {
+  L
+  P
+}
+
+enum Agama {
+  ISLAM
+  PROTESTAN
+  KATOLIK
+  HINDU
+  BUDDHA
+  KHONGHUCU
+}
+
+enum GolonganDarah {
+  A
+  B
+  AB
+  O
+}
+
+enum StatusPeriksa {
+  BP
+  SP
+}
+
+enum PemakaianObat {
+  SSM // Sesudah makan
+  SBM // Sebelum makan
+}
+
+model Role {
+  id        String   @id @default(uuid()) @db.VarChar(36)
+  namaRole  String   @map("nama_role") @db.VarChar(45)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  users User[]
+
+  @@map("roles")
+}
+
+model User {
+  id        String   @id @default(uuid()) @db.VarChar(36)
+  username  String   @unique @db.VarChar(255)
+  password  String   @db.VarChar(255)
+  status    Status   @default(A)
+  roleId    String   @map("role_id") @db.VarChar(36)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  role        Role         @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  dokters     Dokter?
+  pasiens     Pasien?
+  pasienAnaks PasienAnak?
+
+  @@map("users")
+}
+
+model Spesialis {
+  id        String   @id @default(uuid()) @db.VarChar(36)
+  kode      String   @unique @db.VarChar(10)
+  nama      String   @unique @db.VarChar(255)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  dokters Dokter[]
+
+  @@map("spesialis")
+}
+
+model Poliklinik {
+  id        String   @id @default(uuid()) @db.VarChar(36)
+  nama      String   @unique @db.VarChar(255)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  dokters Dokter[]
+
+  @@map("polikliniks")
+}
+
+model Dokter {
+  id           String        @id @default(uuid()) @db.VarChar(36)
+  nip          String        @unique @db.VarChar(255)
+  spesialisId  String        @map("spesialis_id") @db.VarChar(36)
+  poliklinikId String        @map("poliklinik_id") @db.VarChar(36)
+  agama        Agama
+  asal         String        @db.VarChar(255)
+  email        String        @unique @db.VarChar(255)
+  golDarah     GolonganDarah @map("gol_darah")
+  jenisKelamin JenisKelamin  @map("jenis_kelamin")
+  namaLengkap  String        @map("nama_lengkap") @db.VarChar(255)
+  noTelp       String        @map("no_telp") @db.VarChar(15)
+  pendidikan   String?       @db.VarChar(255)
+  photo        String        @db.Text
+  suku         String        @db.VarChar(255)
+  tempatLahir  String        @map("tempat_lahir") @db.VarChar(255)
+  tglLahir     DateTime      @map("tgl_lahir") @db.Date
+  createdAt    DateTime      @default(now()) @map("created_at")
+  updatedAt    DateTime      @updatedAt @map("updated_at")
+
+  user           User            @relation(fields: [nip], references: [username], onDelete: Cascade)
+  spesialis      Spesialis       @relation(fields: [spesialisId], references: [id], onDelete: Cascade)
+  poliklinik     Poliklinik      @relation(fields: [poliklinikId], references: [id], onDelete: Cascade)
+  jadwalPrakteks JadwalPraktek[]
+
+  @@map("dokters")
+}
+
+model JadwalPraktek {
+  id         String   @id @default(uuid()) @db.VarChar(36)
+  jamMulai   DateTime @map("jam_mulai")
+  jamSelesai DateTime @map("jam_selesai")
+  hari       String   @db.VarChar(10)
+  dokterId   String   @map("dokter_id") @db.VarChar(36)
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  dokter           Dokter            @relation(fields: [dokterId], references: [id], onDelete: Cascade)
+  kapasitasAntrian KapasitasAntrian[]
+  pasienAntrians   PasienAntrian[]
+
+  @@map("jadwal_prakteks")
+}
+
+model KapasitasAntrian {
+  id              String   @id @default(uuid()) @db.VarChar(36)
+  kuota           Int      @db.Int
+  jadwalPraktekId String   @unique @map("jadwal_praktek_id") @db.VarChar(36)
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  jadwalPraktek JadwalPraktek @relation(fields: [jadwalPraktekId], references: [id], onDelete: Cascade)
+
+  @@map("kapasitas_antrians")
+}
+
+model Distrik {
+  id        String   @id @default(uuid()) @db.VarChar(36)
+  nama      String   @unique @db.VarChar(255)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  kampungs Kampung[]
+  alamats  Alamat[]
+
+  @@map("distriks")
+}
+
+model Kampung {
+  id        String   @id @default(uuid()) @db.VarChar(36)
+  nama      String   @unique @db.VarChar(255)
+  rt        String   @db.VarChar(5)
+  rw        String   @db.VarChar(5)
+  distrikId String   @map("distrik_id") @db.VarChar(36)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  distrik Distrik @relation(fields: [distrikId], references: [id], onDelete: Cascade)
+
+  @@map("kampungs")
+}
+
+model Alamat {
+  id             String   @id @default(uuid()) @db.VarChar(36)
+  alamatAsal     String   @map("alamat_asal") @db.Text
+  alamatSekarang String   @map("alamat_sekarang") @db.Text
+  distrikId      String   @map("distrik_id") @db.VarChar(36)
+  pasienId       String   @map("pasien_id") @db.VarChar(36)
+  pasienAnakId   String   @map("pasien_anak_id") @db.VarChar(36)
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  distrik    Distrik    @relation(fields: [distrikId], references: [id], onDelete: Cascade)
+  pasien     Pasien     @relation(fields: [pasienId], references: [id], onDelete: Cascade)
+  pasienAnak PasienAnak @relation(fields: [pasienAnakId], references: [id], onDelete: Cascade)
+
+  @@map("alamats")
+}
+
+model Pasien {
+  id           String        @id @default(uuid()) @db.VarChar(36)
+  noRegistrasi String        @unique @map("no_registrasi") @db.VarChar(255)
+  nik          String        @unique @db.VarChar(255)
+  namaLengkap  String        @map("nama_lengkap") @db.VarChar(255)
+  tempatLahir  String        @map("tempat_lahir") @db.VarChar(255)
+  tglLahir     DateTime      @map("tgl_lahir") @db.Date
+  jenisKelamin JenisKelamin  @map("jenis_kelamin")
+  agama        Agama
+  golDarah     GolonganDarah @map("gol_darah")
+  email        String?       @unique @db.VarChar(255)
+  asal         String        @db.VarChar(255)
+  suku         String        @db.VarChar(255)
+  pendidikan   String?       @db.VarChar(255)
+  noTelp       String        @map("no_telp") @db.VarChar(15)
+  photo        String        @db.Text
+  namaSuami    String?       @map("nama_suami") @db.VarChar(255)
+  namaIstri    String?       @map("nama_istri") @db.VarChar(255)
+  namaAyah     String?       @map("nama_ayah") @db.VarChar(255)
+  namaIbu      String?       @map("nama_ibu") @db.VarChar(255)
+  createdAt    DateTime      @default(now()) @map("created_at")
+  updatedAt    DateTime      @updatedAt @map("updated_at")
+
+  user           User            @relation(fields: [noRegistrasi], references: [username], onDelete: Cascade)
+  pasienAntrians PasienAntrian[]
+  alamats        Alamat[]
+
+  @@map("pasiens")
+}
+
+model PasienAnak {
+  id           String        @id @default(uuid()) @db.VarChar(36)
+  noRegistrasi String        @unique @map("no_registrasi") @db.VarChar(255)
+  nik          String        @unique @db.VarChar(255)
+  namaLengkap  String        @map("nama_lengkap") @db.VarChar(255)
+  tempatLahir  String        @map("tempat_lahir") @db.VarChar(255)
+  tglLahir     DateTime      @map("tgl_lahir") @db.Date
+  jenisKelamin JenisKelamin  @map("jenis_kelamin")
+  agama        Agama
+  golDarah     GolonganDarah @map("gol_darah")
+  email        String?       @unique @db.VarChar(255)
+  asal         String        @db.VarChar(255)
+  suku         String        @db.VarChar(255)
+  pendidikan   String?       @db.VarChar(255)
+  noTelp       String        @map("no_telp") @db.VarChar(15)
+  photo        String        @db.Text
+  namaWali     String        @map("nama_wali")
+  createdAt    DateTime      @default(now()) @map("created_at")
+  updatedAt    DateTime      @updatedAt @map("updated_at")
+
+  user           User            @relation(fields: [noRegistrasi], references: [username], onDelete: Cascade)
+  pasienAntrians PasienAntrian[]
+  alamats        Alamat[]
+
+  @@map("pasien_anaks")
+}
+
+model JadwalPeriksa {
+  id        String   @id @default(uuid()) @db.VarChar(36)
+  tgl       DateTime @db.Date
+  hari      String   @db.VarChar(10)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  pasienAntrians PasienAntrian[]
+
+  @@map("jadwal_periksas")
+}
+
+model PasienAntrian {
+  id              String        @id @default(uuid()) @db.VarChar(36)
+  status          StatusPeriksa
+  nomorUrut       Int           @map("nomor_urut") @db.Int
+  pasiendId       String?       @map("pasien_id") @db.VarChar(36)
+  pasiendAnakId   String?       @map("pasien_anak_id") @db.VarChar(36)
+  jadwalPraktekId String        @map("jadwal_praktek_id") @db.VarChar(36)
+  jadwalPeriksaId String        @map("jadwal_periksa_id") @db.VarChar(36)
+  createdAt       DateTime      @default(now()) @map("created_at")
+  updatedAt       DateTime      @updatedAt @map("updated_at")
+
+  jadwalPraktek JadwalPraktek  @relation(fields: [jadwalPraktekId], references: [id], onDelete: Cascade)
+  jadwalPeriksa JadwalPeriksa  @relation(fields: [jadwalPeriksaId], references: [id], onDelete: Cascade)
+  pasien        Pasien?        @relation(fields: [pasiendId], references: [id], onDelete: Cascade)
+  pasienAnak    PasienAnak?    @relation(fields: [pasiendAnakId], references: [id], onDelete: Cascade)
+  hasilPeriksas HasilPeriksa[]
+
+
+  @@map("pasien_antrians")
+}
+
+model ResepObat {
+  id             String        @id @default(uuid()) @db.VarChar(36)
+  nama           String        @db.VarChar(255)
+  anjuran        Int           @db.Int
+  pemakaian      PemakaianObat
+  hasilPeriksaId String        @map("hasil_periksa_id") @db.VarChar(36)
+  createdAt      DateTime      @default(now()) @map("created_at")
+  updatedAt      DateTime      @updatedAt @map("updated_at")
+
+  hasilPeriksa HasilPeriksa @relation(fields: [hasilPeriksaId], references: [id], onDelete: Cascade)
+
+
+  @@map("resep_obats")
+}
+
+model Diagnosa {
+  id             String   @id @default(uuid()) @db.VarChar(36)
+  kode           String   @db.VarChar(30)
+  nama           String   @db.VarChar(255)
+  hasilPeriksaId String   @map("hasil_periksa_id") @db.VarChar(36)
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  hasilPeriksa HasilPeriksa @relation(fields: [hasilPeriksaId], references: [id], onDelete: Cascade)
+
+  @@map("diagnosas")
+}
+
+model HasilPeriksa {
+  id              String   @id @default(uuid()) @db.VarChar(36)
+  catatanDokter   String   @map("catatan_dokter") @db.Text
+  pasienAntrianId String   @map("pasien_antrian_id") @db.VarChar(36)
+  kartuBerobatId  String   @map("kartu_berobat_id") @db.VarChar(36)
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  pasienAntrian PasienAntrian @relation(fields: [pasienAntrianId], references: [id], onDelete: Cascade)
+  kartuBerobat  KartuBerobat  @relation(fields: [kartuBerobatId], references: [id], onDelete: Cascade)
+  diagnosas     Diagnosa[]
+  resepObats    ResepObat[]
+
+  @@map("hasil_periksas")
+}
+
+model KartuBerobat {
+  id        String   @id @default(uuid()) @db.VarChar(36)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  hasilPeriksas HasilPeriksa[]
+
+  @@map("kartu_berobats")
+}
