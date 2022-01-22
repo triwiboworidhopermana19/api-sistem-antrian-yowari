@@ -50,7 +50,7 @@ describe('CheckRoleByIdPipe', () => {
     });
   });
 
-  it('should throw RoleNotFoundError when role is not found', async () => {
+  it('should throw NotFoundException when role is not found', async () => {
     // arrange
     mockRoleService.role.mockImplementationOnce((args) =>
       roles.find((role) => role.id === args.where.id),
