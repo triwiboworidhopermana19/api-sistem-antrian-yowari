@@ -6,5 +6,6 @@ import { CheckRoleByIdConstraint } from './decorators';
 @Module({
   controllers: [RoleController],
   providers: [RoleService, CheckRoleByIdConstraint],
+  exports: [RoleService, CheckRoleByIdConstraint],
 })
 export class RoleModule {}
