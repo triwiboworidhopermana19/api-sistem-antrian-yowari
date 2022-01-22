@@ -79,6 +79,13 @@ describe('RoleService', () => {
 
       // assert
       expect(testResult).toMatchObject(role);
+      expect(mockPrismaService.role.create).toHaveBeenCalled();
+      expect(mockPrismaService.role.create).toHaveBeenCalledTimes(1);
+      expect(mockPrismaService.role.create).toHaveBeenCalledWith({
+        data: {
+          namaRole: role.namaRole,
+        },
+      });
     });
 
     it('should not create role when role already exists', async () => {
@@ -104,6 +111,13 @@ describe('RoleService', () => {
       await expect(testResult).rejects.toThrowError(
         UnprocessableEntityException,
       );
+      expect(mockPrismaService.role.create).toHaveBeenCalled();
+      expect(mockPrismaService.role.create).toHaveBeenCalledTimes(1);
+      expect(mockPrismaService.role.create).toHaveBeenCalledWith({
+        data: {
+          namaRole: role.namaRole,
+        },
+      });
     });
 
     it('should not create role when encounter unexpected error', async () => {
@@ -117,10 +131,12 @@ describe('RoleService', () => {
         }
       });
 
+      const namaRole = randomString(50);
+
       // act
       const testResult = service.createRole({
         data: {
-          namaRole: randomString(50),
+          namaRole,
         },
       });
 
@@ -128,6 +144,13 @@ describe('RoleService', () => {
       await expect(testResult).rejects.toThrowError(
         InternalServerErrorException,
       );
+      expect(mockPrismaService.role.create).toHaveBeenCalled();
+      expect(mockPrismaService.role.create).toHaveBeenCalledTimes(1);
+      expect(mockPrismaService.role.create).toHaveBeenCalledWith({
+        data: {
+          namaRole,
+        },
+      });
     });
   });
 
@@ -147,6 +170,13 @@ describe('RoleService', () => {
 
       // assert
       expect(testResult).toMatchObject(role);
+      expect(mockPrismaService.role.findUnique).toHaveBeenCalled();
+      expect(mockPrismaService.role.findUnique).toHaveBeenCalledTimes(1);
+      expect(mockPrismaService.role.findUnique).toHaveBeenCalledWith({
+        where: {
+          id: role.id,
+        },
+      });
     });
 
     it('should return undefined when role with given argument is not found', async () => {
@@ -155,15 +185,24 @@ describe('RoleService', () => {
         roles.find((role) => role.id === args.where.id),
       );
 
+      const id = randomString(36);
+
       // act
       const testResult = await service.role({
         where: {
-          id: randomString(36),
+          id,
         },
       });
 
       // assert
       expect(testResult).toBeUndefined();
+      expect(mockPrismaService.role.findUnique).toHaveBeenCalled();
+      expect(mockPrismaService.role.findUnique).toHaveBeenCalledTimes(1);
+      expect(mockPrismaService.role.findUnique).toHaveBeenCalledWith({
+        where: {
+          id,
+        },
+      });
     });
   });
 
@@ -178,7 +217,15 @@ describe('RoleService', () => {
       });
 
       // assert
+      expect(testResult).toBeInstanceOf(Array);
       expect(testResult).toEqual(roles);
+      expect(testResult).not.toHaveLength(0);
+      expect(testResult).toHaveLength(roles.length);
+      expect(mockPrismaService.role.findMany).toHaveBeenCalled();
+      expect(mockPrismaService.role.findMany).toHaveBeenCalledTimes(1);
+      expect(mockPrismaService.role.findMany).toHaveBeenCalledWith({
+        skip: 0,
+      });
     });
 
     it('should return empty array when no roles found in database', async () => {
@@ -193,6 +240,12 @@ describe('RoleService', () => {
       // assert
       expect(testResult).toEqual([]);
       expect(testResult).toHaveLength(0);
+      expect(testResult).not.toHaveLength(roles.length);
+      expect(mockPrismaService.role.findMany).toHaveBeenCalled();
+      expect(mockPrismaService.role.findMany).toHaveBeenCalledTimes(1);
+      expect(mockPrismaService.role.findMany).toHaveBeenCalledWith({
+        skip: 0,
+      });
     });
   });
 
@@ -221,11 +274,21 @@ describe('RoleService', () => {
 
       // assert
       expect(testResult).toMatchObject(updatedRole);
+      expect(mockPrismaService.role.update).toHaveBeenCalled();
+      expect(mockPrismaService.role.update).toHaveBeenCalledTimes(1);
+      expect(mockPrismaService.role.update).toHaveBeenCalledWith({
+        data: {
+          namaRole: updatedData.namaRole,
+        },
+        where: {
+          id: updatedRole.id,
+        },
+      });
     });
 
     it('should not update role when role name to be updated already exists', async () => {
       // arrange
-      mockPrismaService.role.create.mockImplementationOnce((args) => {
+      mockPrismaService.role.update.mockImplementationOnce((args) => {
         if (roles.find((role) => role.namaRole === args.data.namaRole)) {
           throw new PrismaClientKnownRequestError(
             'Unique constraint failed on the role.namaRole',
@@ -236,9 +299,12 @@ describe('RoleService', () => {
       });
 
       // act
-      const testResult = service.createRole({
+      const testResult = service.updateRole({
         data: {
           namaRole: 'staff',
+        },
+        where: {
+          id: role.id,
         },
       });
 
@@ -246,29 +312,56 @@ describe('RoleService', () => {
       await expect(testResult).rejects.toThrowError(
         UnprocessableEntityException,
       );
-    });
-  });
-
-  it('should not update role when encounter unexpected error', async () => {
-    // arrange
-    mockPrismaService.role.create.mockImplementationOnce((args) => {
-      if (args.data.namaRole.length > 45) {
-        throw new PrismaClientUnknownRequestError(
-          `"The provided value for the column is too long for the column's type. Column: role.namaRole"`,
-          '3.8.1',
-        );
-      }
+      expect(mockPrismaService.role.update).toHaveBeenCalled();
+      expect(mockPrismaService.role.update).toHaveBeenCalledTimes(1);
+      expect(mockPrismaService.role.update).toHaveBeenCalledWith({
+        data: {
+          namaRole: 'staff',
+        },
+        where: {
+          id: role.id,
+        },
+      });
     });
 
-    // act
-    const testResult = service.createRole({
-      data: {
-        namaRole: randomString(50),
-      },
-    });
+    it('should not update role when encounter unexpected error', async () => {
+      // arrange
+      mockPrismaService.role.update.mockImplementationOnce((args) => {
+        if (args.data.namaRole.length > 45) {
+          throw new PrismaClientUnknownRequestError(
+            `"The provided value for the column is too long for the column's type. Column: role.namaRole"`,
+            '3.8.1',
+          );
+        }
+      });
 
-    // assert
-    await expect(testResult).rejects.toThrowError(InternalServerErrorException);
+      const namaRole = randomString(50);
+
+      // act
+      const testResult = service.updateRole({
+        data: {
+          namaRole,
+        },
+        where: {
+          id: role.id,
+        },
+      });
+
+      // assert
+      await expect(testResult).rejects.toThrowError(
+        InternalServerErrorException,
+      );
+      expect(mockPrismaService.role.update).toHaveBeenCalled();
+      expect(mockPrismaService.role.update).toHaveBeenCalledTimes(1);
+      expect(mockPrismaService.role.update).toHaveBeenCalledWith({
+        data: {
+          namaRole,
+        },
+        where: {
+          id: role.id,
+        },
+      });
+    });
   });
 
   describe('deleteRole', () => {
@@ -295,6 +388,13 @@ describe('RoleService', () => {
 
       // assert
       expect(testResult).toMatchObject(role);
+      expect(mockPrismaService.role.delete).toHaveBeenCalled();
+      expect(mockPrismaService.role.delete).toHaveBeenCalledTimes(1);
+      expect(mockPrismaService.role.delete).toHaveBeenCalledWith({
+        where: {
+          id: role.id,
+        },
+      });
     });
 
     it('should not delete and return undefined when role is not found', async () => {
@@ -320,6 +420,13 @@ describe('RoleService', () => {
 
       // assert
       expect(testResult).toBeUndefined();
+      expect(mockPrismaService.role.delete).toHaveBeenCalled();
+      expect(mockPrismaService.role.delete).toHaveBeenCalledTimes(1);
+      expect(mockPrismaService.role.delete).toHaveBeenCalledWith({
+        where: {
+          id: role.id,
+        },
+      });
     });
   });
 });
