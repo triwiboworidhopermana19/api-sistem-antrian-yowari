@@ -9,7 +9,7 @@ import {
   ValidateNested,
 } from 'class-validator';
 
-export class OrderField {
+class OrderField {
   @IsOptional()
   @IsString()
   @IsIn(['asc', 'desc'])
