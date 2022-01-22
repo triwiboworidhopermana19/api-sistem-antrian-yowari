@@ -41,6 +41,13 @@ describe('CheckRoleByIdPipe', () => {
 
     // assert
     expect(testResult).toEqual(roles[0].id);
+    expect(mockRoleService.role).toHaveBeenCalled();
+    expect(mockRoleService.role).toHaveBeenCalledTimes(1);
+    expect(mockRoleService.role).toHaveBeenCalledWith({
+      where: {
+        id: roles[0].id,
+      },
+    });
   });
 
   it('should throw RoleNotFoundError when role is not found', async () => {
@@ -49,12 +56,21 @@ describe('CheckRoleByIdPipe', () => {
       roles.find((role) => role.id === args.where.id),
     );
 
+    const id = randomString(36);
+
     // act
-    const testResult = pipe.transform(randomString(36), {
+    const testResult = pipe.transform(id, {
       type: 'param',
     });
 
     // assert
     await expect(testResult).rejects.toThrowError(NotFoundException);
+    expect(mockRoleService.role).toHaveBeenCalled();
+    expect(mockRoleService.role).toHaveBeenCalledTimes(1);
+    expect(mockRoleService.role).toHaveBeenCalledWith({
+      where: {
+        id,
+      },
+    });
   });
 });
