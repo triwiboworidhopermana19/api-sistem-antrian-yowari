@@ -54,7 +54,7 @@ describe('RoleController (e2e)', () => {
       expect(response.body.namaRole).toEqual('admin');
     });
 
-    it('should not create role when role already exists and return 422 status code', async () => {
+    it('should not create role when role already exist and return 422 status code', async () => {
       await request(app.getHttpServer())
         .post('/api/role')
         .send({
