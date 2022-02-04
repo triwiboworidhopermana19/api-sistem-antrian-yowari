@@ -45,8 +45,13 @@ describe('AuthController (e2e)', () => {
         password: hashSync('testpassword', genSaltSync(10)),
         status: 'A',
         role: {
-          create: {
-            namaRole: 'pasien',
+          connectOrCreate: {
+            where: {
+              namaRole: 'pasien',
+            },
+            create: {
+              namaRole: 'pasien',
+            },
           },
         },
       },
