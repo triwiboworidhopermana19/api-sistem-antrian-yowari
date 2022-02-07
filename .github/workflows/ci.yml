@@ -1,0 +1,57 @@
+# This workflow will do a clean install of node dependencies, build the source code and run tests across different versions of node
+# For more information see: https://help.github.com/actions/language-and-framework-guides/using-nodejs-with-github-actions
+
+name: Sistem Antrian Yowari CI
+
+on:
+  push:
+    branches: [ main, development ]
+  pull_request:
+    branches: [ main, development ]
+
+jobs:
+  build:
+
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        node-version: [16.x]
+        # See supported Node.js release schedule at https://nodejs.org/en/about/releases/
+
+    steps:
+    - uses: actions/checkout@v2
+    - name: Use Node.js ${{ matrix.node-version }}
+      uses: actions/setup-node@v2
+      with:
+        node-version: ${{ matrix.node-version }}
+    - name: Setup MySQL
+      uses: mirromutth/mysql-action@v1.1
+      with:
+        host port: 3306
+        container port: 3306
+        mysql database: sistem_antrian_test
+        mysql user: ridho
+        mysql password: test
+    - name: Setup env file for test
+      run: |
+        touch .env.test
+        echo DATABASE_URL="mysql://ridho:test@localhost:3306/sistem_antrian_test?schema=public" >> .env.test
+        echo PORT=3001 >> .env.test
+        echo NODE_ENV=test >> .env.test
+        echo JWT_SECRET=secret >> .env.test
+        echo JWT_EXP=3600 >> .env.test
+        echo REFRESH_TOKEN_SECRET=secret >> .env.test
+        echo REFRESH_TOKEN_EXP=7200 >> .env.test
+        echo REDIS_HOST=localhost >> .env.test
+        echo REDIS_PORT=6379 >> .env.test
+        echo REDIS_USERNAME=root >> .env.test
+        echo REDIS_DATABASE=2 >> .env.test
+        echo COOKIE_SECRET=secret >> .env.test
+        echo COOKIE_MAX_AGE=60000 >> .env.test
+        echo CACHE_TTL=3600 >> .env.test
+        echo CACHE_MAX=100 >> .env.test
+        echo REDIS_PASSWORD= >> .env.test
+    - run: yarn install
+    - run: yarn run test
+    - run: yarn run test:e2e
