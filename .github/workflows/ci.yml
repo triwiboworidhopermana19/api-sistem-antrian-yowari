@@ -70,5 +70,7 @@ jobs:
         echo CACHE_MAX=100 >> .env
         echo REDIS_PASSWORD= >> .env
     - run: yarn install
+    - run: yarn proto:db:test
+    - run: yarn prisma generate
     - run: yarn run test
     - run: yarn run test:e2e
