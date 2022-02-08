@@ -231,7 +231,7 @@ describe('UserController (e2e)', () => {
 
     it('should not update when user with given id cannot be found', async () => {
       await request(app.getHttpServer())
-        .patch(`/api/role/${uuidv4()}`)
+        .patch(`/api/user/${uuidv4()}`)
         .send({
           username: 'ttttttttt',
         })
@@ -242,7 +242,7 @@ describe('UserController (e2e)', () => {
 
     it('shold not update user and return 400 status code when the given parameter id is invalid uuid', async () => {
       await request(app.getHttpServer())
-        .patch(`/api/role/${randomString(36)}`)
+        .patch(`/api/user/${randomString(36)}`)
         .send({
           username: 'ttttttttt',
         })
