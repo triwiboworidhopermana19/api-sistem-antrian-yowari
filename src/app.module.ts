@@ -6,7 +6,8 @@ import { RoleModule } from './modules/role';
 import { UserModule } from './modules/user';
 import { AuthModule } from './modules/auth';
 import { CoreModule } from './modules/core';
-import { DistrikModule } from './modules/distrik/distrik.module';
+import { DistrikModule } from './modules/distrik';
+import { KampungModule } from './modules/kampung';
 
 @Module({
   imports: [
@@ -16,6 +17,7 @@ import { DistrikModule } from './modules/distrik/distrik.module';
     UserModule,
     AuthModule,
     DistrikModule,
+    KampungModule,
   ],
   controllers: [AppController],
   providers: [AppService],
