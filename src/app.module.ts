@@ -6,9 +6,17 @@ import { RoleModule } from './modules/role';
 import { UserModule } from './modules/user';
 import { AuthModule } from './modules/auth';
 import { CoreModule } from './modules/core';
+import { DistrikModule } from './modules/distrik/distrik.module';
 
 @Module({
-  imports: [CoreModule, PrismaModule, RoleModule, UserModule, AuthModule],
+  imports: [
+    CoreModule,
+    PrismaModule,
+    RoleModule,
+    UserModule,
+    AuthModule,
+    DistrikModule,
+  ],
   controllers: [AppController],
   providers: [AppService],
 })
