@@ -71,6 +71,31 @@ describe('UserService', () => {
     expect(service).toBeDefined();
   });
 
+  describe('hashPassword', () => {
+    it('should hash password', async () => {
+      // arrange
+      jest
+        .spyOn(bcrypt, 'hash')
+        .mockImplementationOnce(() =>
+          Promise.resolve(
+            '$2b$10$nOUIs5kJ7naTuTFkBy1veuK0kSxUFXfuaOKdOKf9xYT0KKIGSJwFa',
+          ),
+        );
+
+      // act
+      const testResult = await service.hashPassword({
+        input: {
+          plainTextPassword: 'example',
+        },
+      });
+
+      // assert
+      expect(testResult).toEqual(
+        '$2b$10$nOUIs5kJ7naTuTFkBy1veuK0kSxUFXfuaOKdOKf9xYT0KKIGSJwFa',
+      );
+    });
+  });
+
   describe('createUser', () => {
     it('should create and return created user', async () => {
       // arrange

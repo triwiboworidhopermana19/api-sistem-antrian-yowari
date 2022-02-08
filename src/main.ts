@@ -16,28 +16,6 @@ async function bootstrap() {
 
   const prismaService = app.get(PrismaService);
 
-  if (
-    !(await prismaService.user.findUnique({ where: { username: 'triwibowo' } }))
-  ) {
-    await prismaService.user.create({
-      data: {
-        username: 'triwibowo',
-        password: hashSync('triwibowo', genSaltSync(10)),
-        status: 'A',
-        role: {
-          connectOrCreate: {
-            create: {
-              namaRole: 'pasien',
-            },
-            where: {
-              namaRole: 'pasien',
-            },
-          },
-        },
-      },
-    });
-  }
-
   app.use(cookieParser(config.get('COOKIE_SECRET')));
 
   app.useGlobalPipes(

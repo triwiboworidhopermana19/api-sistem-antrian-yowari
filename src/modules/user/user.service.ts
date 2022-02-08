@@ -8,13 +8,18 @@ import { PrismaClientKnownRequestError } from '@prisma/client/runtime';
 import { PrismaService } from '../prisma';
 import { ComparePasswordArgs, IUserService } from './interfaces';
 import { genSalt, hash, compare } from 'bcrypt';
+import { HashPasswordArgs } from './interfaces/user-service.interface';
 
 @Injectable()
 export class UserService implements IUserService {
   constructor(private readonly prismaService: PrismaService) {}
 
   async createUser(args: Prisma.UserCreateArgs): Promise<User> {
-    args.data.password = await this.hashPassword(args.data.password);
+    args.data.password = await this.hashPassword({
+      input: {
+        plainTextPassword: args.data.password,
+      },
+    });
 
     try {
       return await this.prismaService.user.create(args);
@@ -42,7 +47,11 @@ export class UserService implements IUserService {
       const password = args.data.password as string;
 
       if (!this.isPasswordAlreadyHashed(password)) {
-        args.data.password = await this.hashPassword(password);
+        args.data.password = await this.hashPassword({
+          input: {
+            plainTextPassword: password,
+          },
+        });
       }
     }
 
@@ -63,16 +72,16 @@ export class UserService implements IUserService {
     return await this.prismaService.user.delete(args);
   }
 
+  async hashPassword(args: HashPasswordArgs): Promise<string> {
+    const { plainTextPassword } = args.input;
+    const salt = await genSalt(10);
+    return await hash(plainTextPassword, salt);
+  }
+
   async comparePassword(args: ComparePasswordArgs): Promise<boolean> {
     const { plainText, hash } = args.input;
 
     return await compare(plainText, hash);
-  }
-
-  private async hashPassword(plainTextPassword: string) {
-    const salt = await genSalt(10);
-
-    return await hash(plainTextPassword, salt);
   }
 
   private isPasswordAlreadyHashed(password: string) {
