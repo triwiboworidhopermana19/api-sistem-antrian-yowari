@@ -51,6 +51,23 @@ jobs:
         echo CACHE_TTL=3600 >> .env.test
         echo CACHE_MAX=100 >> .env.test
         echo REDIS_PASSWORD= >> .env.test
+        touch .env
+        echo DATABASE_URL="mysql://ridho:test@localhost:3306/sistem_antrian_test?schema=public" >> .env
+        echo PORT=3001 >> .env
+        echo NODE_ENV=test >> .env
+        echo JWT_SECRET=secret >> .env
+        echo JWT_EXP=3600 >> .env
+        echo REFRESH_TOKEN_SECRET=secret >> .env
+        echo REFRESH_TOKEN_EXP=7200 >> .env
+        echo REDIS_HOST=localhost >> .env
+        echo REDIS_PORT=6379 >> .env
+        echo REDIS_USERNAME=root >> .env
+        echo REDIS_DATABASE=2 >> .env
+        echo COOKIE_SECRET=secret >> .env
+        echo COOKIE_MAX_AGE=60000 >> .env
+        echo CACHE_TTL=3600 >> .env
+        echo CACHE_MAX=100 >> .env
+        echo REDIS_PASSWORD= >> .env
     - run: yarn install
     - run: yarn proto:db:test
     - run: yarn prisma generate
