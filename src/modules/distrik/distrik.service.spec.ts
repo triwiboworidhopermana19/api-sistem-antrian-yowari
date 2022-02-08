@@ -283,7 +283,7 @@ describe('DistrikService', () => {
       mockPrismaService.distrik.update.mockImplementationOnce((args) => {
         if (distriks.find((distrik) => distrik.nama === args.data.nama)) {
           throw new PrismaClientKnownRequestError(
-            'Unique constraint failed on the user.username',
+            'Unique constraint failed on the distrik.nama',
             'P2002',
             '3.8.1',
           );
@@ -353,7 +353,9 @@ describe('DistrikService', () => {
     it('should delete and return deleted distrik', async () => {
       // arrange
       mockPrismaService.distrik.delete.mockImplementationOnce((args) => {
-        const index = distriks.findIndex((user) => user.id === args.where.id);
+        const index = distriks.findIndex(
+          (distrik) => distrik.id === args.where.id,
+        );
 
         if (index > -1) {
           const deletedDistrik = distriks[index];
