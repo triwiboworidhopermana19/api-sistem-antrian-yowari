@@ -1,0 +1,8 @@
+export enum Agama {
+  ISLAM = 'ISLAM',
+  PROTESTAN = 'PROTESTAN',
+  KATOLIK = 'KATOLIK',
+  HINDU = 'HINDU',
+  BUDDHA = 'BUDDHA',
+  KHONGHUCU = 'KHONGHUCU',
+}
