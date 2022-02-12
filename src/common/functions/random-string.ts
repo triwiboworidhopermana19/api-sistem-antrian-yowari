@@ -14,7 +14,7 @@ export function randomString(length: number) {
 }
 
 export function prefixRandomString(prefix: string, length: number) {
-  let result = `${prefix}_`;
+  let result = `${prefix}-`;
 
   const characters =
     'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';

@@ -24,7 +24,7 @@ describe('prefixRandomString', () => {
     const testResult = prefixRandomString(prefix, randomStringLength);
 
     // assert
-    expect(testResult.startsWith(`${prefix}_`)).toEqual(true);
+    expect(testResult.startsWith(`${prefix}-`)).toEqual(true);
     expect(testResult).toHaveLength(14);
   });
 });
