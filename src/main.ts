@@ -3,8 +3,6 @@ import { AppModule } from './app.module';
 import * as cookieParser from 'cookie-parser';
 import { ConfigService } from '@nestjs/config';
 import { EnvironmentVariables } from './common/interfaces';
-import { PrismaService } from './modules/prisma';
-import { genSaltSync, hashSync } from 'bcrypt';
 import { ValidationPipe } from '@nestjs/common';
 
 async function bootstrap() {
@@ -13,8 +11,6 @@ async function bootstrap() {
   app.setGlobalPrefix('api');
 
   const config = app.get<ConfigService<EnvironmentVariables>>(ConfigService);
-
-  const prismaService = app.get(PrismaService);
 
   app.use(cookieParser(config.get('COOKIE_SECRET')));
 
