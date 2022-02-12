@@ -8,6 +8,7 @@ import { AuthModule } from './modules/auth';
 import { CoreModule } from './modules/core';
 import { DistrikModule } from './modules/distrik';
 import { KampungModule } from './modules/kampung';
+import { PasienModule } from './modules/pasien';
 
 @Module({
   imports: [
@@ -18,6 +19,7 @@ import { KampungModule } from './modules/kampung';
     AuthModule,
     DistrikModule,
     KampungModule,
+    PasienModule,
   ],
   controllers: [AppController],
   providers: [AppService],
