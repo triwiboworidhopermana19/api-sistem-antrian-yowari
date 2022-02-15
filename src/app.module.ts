@@ -9,6 +9,7 @@ import { CoreModule } from './modules/core';
 import { DistrikModule } from './modules/distrik';
 import { KampungModule } from './modules/kampung';
 import { PasienModule } from './modules/pasien';
+import { PasienAnakModule } from './modules/pasien-anak';
 
 @Module({
   imports: [
@@ -20,6 +21,7 @@ import { PasienModule } from './modules/pasien';
     DistrikModule,
     KampungModule,
     PasienModule,
+    PasienAnakModule,
   ],
   controllers: [AppController],
   providers: [AppService],
