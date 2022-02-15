@@ -275,7 +275,7 @@ describe('PasienController (e2e)', () => {
         .expect(HttpStatus.NOT_FOUND);
     });
 
-    it('shold not get one user and return 400 status code when the given parameter id is invalid uuid', async () => {
+    it('shold not get one pasien and return 400 status code when the given parameter id is invalid uuid', async () => {
       await request(app.getHttpServer())
         .get(`/api/pasien/${randomString(36)}`)
         .set('Accept', 'application/json')
@@ -509,17 +509,17 @@ describe('PasienController (e2e)', () => {
       expect(response.body.namaIbu).toEqual('example');
     });
 
-    it('should not delete user when user with given id cannot be found', async () => {
+    it('should not delete pasien when pasien with given id cannot be found', async () => {
       await request(app.getHttpServer())
-        .delete(`/api/user/${uuidv4()}`)
+        .delete(`/api/pasien/${uuidv4()}`)
         .set('Accept', 'application/json')
         .expect('Content-Type', /json/)
         .expect(404);
     });
 
-    it('should not delete user when the given parameter id is invalid uuid', async () => {
+    it('should not delete pasien when the given parameter id is invalid uuid', async () => {
       await request(app.getHttpServer())
-        .delete(`/api/user/${randomString(36)}`)
+        .delete(`/api/pasien/${randomString(36)}`)
         .set('Accept', 'application/json')
         .expect('Content-Type', /json/)
         .expect(400);
