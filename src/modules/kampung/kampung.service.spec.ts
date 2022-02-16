@@ -331,7 +331,7 @@ describe('KampungService', () => {
     it('should not update kampung when kampung name to be updated already exist', async () => {
       // arrange
       mockPrismaService.kampung.update.mockImplementationOnce((args) => {
-        if (kampungs.find((distrik) => distrik.nama === args.data.nama)) {
+        if (kampungs.find((kampung) => kampung.nama === args.data.nama)) {
           throw new PrismaClientKnownRequestError(
             'Unique constraint failed on the kampung.nama',
             'P2002',
@@ -408,11 +408,11 @@ describe('KampungService', () => {
         );
 
         if (index > -1) {
-          const deletedKampungs = kampungs[index];
+          const deletedKampung = kampungs[index];
 
           kampungs.splice(index, 1);
 
-          return deletedKampungs;
+          return deletedKampung;
         }
       });
 
