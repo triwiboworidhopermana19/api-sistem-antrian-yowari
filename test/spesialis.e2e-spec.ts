@@ -135,7 +135,7 @@ describe('SpesialisController (e2e)', () => {
     });
   });
 
-  describe('GET (specialists', () => {
+  describe('GET (specialists)', () => {
     it('should get list of specialist', async () => {
       const query = new URLSearchParams();
 
@@ -159,7 +159,7 @@ describe('SpesialisController (e2e)', () => {
 
       query.set('skip', '0');
       query.set('take', '1000');
-      query.set('order[0][namaLengkap]', 'desc');
+      query.set('order[0][nama]', 'desc');
 
       await request(app.getHttpServer())
         .get('/api/spesialis')
@@ -193,7 +193,7 @@ describe('SpesialisController (e2e)', () => {
       expect(response.body.nama).toEqual('anak');
     });
 
-    it('should not update when the spesialis with code or name already exist', async () => {
+    it('should not update when the specialist with code or name already exist', async () => {
       await prismaService.spesialis.create({
         data: {
           kode: '002',
@@ -262,7 +262,7 @@ describe('SpesialisController (e2e)', () => {
       expect(response.body.nama).toEqual('anak');
     });
 
-    it('should not delete specialis when specialis with given id cannot be found', async () => {
+    it('should not delete specialist when specialist with given id cannot be found', async () => {
       await request(app.getHttpServer())
         .delete(`/api/spesialis/${uuidv4()}`)
         .set('Accept', 'application/json')
@@ -270,7 +270,7 @@ describe('SpesialisController (e2e)', () => {
         .expect(HttpStatus.NOT_FOUND);
     });
 
-    it('should not delete specialis when the given parameter id is invalid uuid', async () => {
+    it('should not delete specialist when the given parameter id is invalid uuid', async () => {
       await request(app.getHttpServer())
         .delete(`/api/spesialis/${randomString(36)}`)
         .set('Accept', 'application/json')
