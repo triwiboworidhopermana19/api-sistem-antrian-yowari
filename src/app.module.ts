@@ -11,6 +11,7 @@ import { KampungModule } from './modules/kampung';
 import { PasienModule } from './modules/pasien';
 import { PasienAnakModule } from './modules/pasien-anak';
 import { SpesialisModule } from './modules/spesialis';
+import { PoliklinikModule } from './modules/poliklinik';
 
 @Module({
   imports: [
@@ -24,6 +25,7 @@ import { SpesialisModule } from './modules/spesialis';
     PasienModule,
     PasienAnakModule,
     SpesialisModule,
+    PoliklinikModule,
   ],
   controllers: [AppController],
   providers: [AppService],
