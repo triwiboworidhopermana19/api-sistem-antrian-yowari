@@ -12,6 +12,7 @@ import { PasienModule } from './modules/pasien';
 import { PasienAnakModule } from './modules/pasien-anak';
 import { SpesialisModule } from './modules/spesialis';
 import { PoliklinikModule } from './modules/poliklinik';
+import { DokterModule } from './modules/dokter/dokter.module';
 
 @Module({
   imports: [
@@ -26,6 +27,7 @@ import { PoliklinikModule } from './modules/poliklinik';
     PasienAnakModule,
     SpesialisModule,
     PoliklinikModule,
+    DokterModule,
   ],
   controllers: [AppController],
   providers: [AppService],
