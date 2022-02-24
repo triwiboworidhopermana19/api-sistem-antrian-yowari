@@ -12,7 +12,7 @@ import { PasienModule } from './modules/pasien';
 import { PasienAnakModule } from './modules/pasien-anak';
 import { SpesialisModule } from './modules/spesialis';
 import { PoliklinikModule } from './modules/poliklinik';
-import { DokterModule } from './modules/dokter/dokter.module';
+import { DokterModule } from './modules/dokter';
 
 @Module({
   imports: [
