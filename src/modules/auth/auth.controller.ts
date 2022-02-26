@@ -44,7 +44,7 @@ export class AuthController {
       },
     });
 
-    this.authService.checkStatusUser({
+    await this.authService.checkStatusUser({
       input: {
         user,
       },
@@ -100,7 +100,7 @@ export class AuthController {
     @Req() req: Request,
     @Res({ passthrough: true }) res: Response,
   ): Promise<{ accessToken: string; refreshToken: string }> {
-    this.authService.checkStatusUser({
+    await this.authService.checkStatusUser({
       input: {
         user: req.user as User,
       },
