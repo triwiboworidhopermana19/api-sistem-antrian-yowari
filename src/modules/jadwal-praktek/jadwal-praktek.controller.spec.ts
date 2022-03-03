@@ -98,6 +98,11 @@ describe('JadwalPraktekController', () => {
                 id: dokterId,
               },
             },
+            kapasitasAntrian: {
+              create: {
+                kuota: 40,
+              },
+            },
           },
         },
       );
