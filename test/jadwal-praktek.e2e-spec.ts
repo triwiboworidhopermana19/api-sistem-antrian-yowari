@@ -187,6 +187,7 @@ describe('JadwalPraktekController (e2e)', () => {
           jamSelesai: DateUtil.setHour(17).setMinute(0).setSecond(0).getDate(),
           hari: 'senin',
           dokterId,
+          kuota: 40,
         })
         .set('Accept', 'application/json')
         .expect('Content-Type', /json/)
@@ -218,6 +219,7 @@ describe('JadwalPraktekController (e2e)', () => {
           jamSelesai: DateUtil.setHour(17).setMinute(0).setSecond(0).getDate(),
           hari: 'invalidday',
           dokterId,
+          kuota: 40,
         })
         .set('Accept', 'application/json')
         .expect('Content-Type', /json/)
@@ -230,6 +232,7 @@ describe('JadwalPraktekController (e2e)', () => {
           jamSelesai: DateUtil.setHour(17).setMinute(0).setSecond(0).getDate(),
           hari: 'kamis',
           dokterId,
+          kuota: 40,
         })
         .set('Accept', 'application/json')
         .expect('Content-Type', /json/)
@@ -242,6 +245,7 @@ describe('JadwalPraktekController (e2e)', () => {
           jamSelesai: 'invalidhour',
           hari: 'kamis',
           dokterId,
+          kuota: 40,
         })
         .set('Accept', 'application/json')
         .expect('Content-Type', /json/)
@@ -254,6 +258,7 @@ describe('JadwalPraktekController (e2e)', () => {
           jamSelesai: DateUtil.setHour(17).setMinute(0).setSecond(0).getDate(),
           hari: 'kamis',
           dokterId: 'invaliduuid',
+          kuota: 40,
         })
         .set('Accept', 'application/json')
         .expect('Content-Type', /json/)
@@ -266,6 +271,7 @@ describe('JadwalPraktekController (e2e)', () => {
           jamSelesai: DateUtil.setHour(17).setMinute(0).setSecond(0).getDate(),
           hari: 'kamis',
           dokterId: uuidv4(),
+          kuota: 40,
         })
         .set('Accept', 'application/json')
         .expect('Content-Type', /json/)

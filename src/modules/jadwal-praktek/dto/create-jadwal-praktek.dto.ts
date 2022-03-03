@@ -1,5 +1,12 @@
 import { Type } from 'class-transformer';
-import { IsDate, IsIn, IsNotEmpty, IsString, IsUUID } from 'class-validator';
+import {
+  IsDate,
+  IsIn,
+  IsNotEmpty,
+  IsNumber,
+  IsString,
+  IsUUID,
+} from 'class-validator';
 import { CheckDokterById } from '../../../modules/dokter/decorator';
 import { DAY_IN_ID } from '../../../common/constants';
 
@@ -24,4 +31,8 @@ export class CreateJadwalPraktekDto {
   @IsUUID()
   @CheckDokterById()
   dokterId: string;
+
+  @IsNotEmpty()
+  @IsNumber()
+  kuota: number;
 }

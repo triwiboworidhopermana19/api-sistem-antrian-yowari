@@ -76,6 +76,7 @@ describe('JadwalPraktekController', () => {
         jamSelesai: DateUtil.setHour(17).setMinute(0).setSecond(0).getDate(),
         hari: 'senin',
         dokterId,
+        kuota: 40,
       });
 
       // assert

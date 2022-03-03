@@ -44,6 +44,11 @@ export class JadwalPraktekController {
             id: createJadwalPraktekDto.dokterId,
           },
         },
+        kapasitasAntrian: {
+          create: {
+            kuota: createJadwalPraktekDto.kuota,
+          },
+        },
       },
     });
   }
@@ -77,7 +82,22 @@ export class JadwalPraktekController {
   ): Promise<JadwalPraktek> {
     return await this.jadwalPraktekService.updateJadwalPraktek({
       data: {
-        ...updateJadwalPraktekDto,
+        jamMulai: updateJadwalPraktekDto.jamMulai,
+        jamSelesai: updateJadwalPraktekDto.jamSelesai,
+        hari: updateJadwalPraktekDto.hari,
+        dokterId: updateJadwalPraktekDto.dokterId,
+        kapasitasAntrian: updateJadwalPraktekDto.kuota
+          ? {
+              update: {
+                data: {
+                  kuota: updateJadwalPraktekDto.kuota,
+                },
+                where: {
+                  jadwalPraktekId: id,
+                },
+              },
+            }
+          : undefined,
       },
       where: {
         id,
