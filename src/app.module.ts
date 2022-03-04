@@ -15,6 +15,7 @@ import { PoliklinikModule } from './modules/poliklinik';
 import { DokterModule } from './modules/dokter';
 import { JadwalPraktekModule } from './modules/jadwal-praktek';
 import { KapasitasAntrianModule } from './modules/kapasitas-antrian';
+import { JadwalPeriksaModule } from './modules/jadwal-periksa';
 
 @Module({
   imports: [
@@ -32,6 +33,7 @@ import { KapasitasAntrianModule } from './modules/kapasitas-antrian';
     DokterModule,
     JadwalPraktekModule,
     KapasitasAntrianModule,
+    JadwalPeriksaModule,
   ],
   controllers: [AppController],
   providers: [AppService],

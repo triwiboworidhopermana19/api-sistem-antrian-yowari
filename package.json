@@ -40,6 +40,8 @@
     "cookie-parser": "^1.4.6",
     "dotenv-flow": "^3.2.0",
     "joi": "^17.6.0",
+    "moment": "^2.29.1",
+    "moment-timezone": "^0.5.34",
     "passport": "^0.5.2",
     "passport-jwt": "^4.0.0",
     "rand-token": "^1.0.1",
