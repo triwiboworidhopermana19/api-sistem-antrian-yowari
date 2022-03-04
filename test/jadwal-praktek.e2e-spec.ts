@@ -178,7 +178,7 @@ describe('JadwalPraktekController (e2e)', () => {
     await app.close();
   });
 
-  describe('createJadwalPraktek', () => {
+  describe('POST (createJadwalPraktek)', () => {
     it('should create jadwal praktek and return 201 status code', async () => {
       const response = await request(app.getHttpServer())
         .post('/api/jadwal-praktek')
