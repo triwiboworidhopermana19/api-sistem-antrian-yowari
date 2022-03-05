@@ -6,17 +6,17 @@ import {
   ValidatorConstraint,
   ValidatorConstraintInterface,
 } from 'class-validator';
-import { IJadwalPeriksaService } from '../interfaces';
-import { JadwalPeriksaService } from '../jadwal-periksa.service';
+import { IPasienAntrianService } from '../interfaces';
+import { PasienAntrianService } from '../pasien-antrian.service';
 
 @ValidatorConstraint({ async: true })
 @Injectable()
-export class CheckJadwalPeriksaByIdConstraint
+export class CheckPasienAntrianByIdConstraint
   implements ValidatorConstraintInterface
 {
   constructor(
-    @Inject(JadwalPeriksaService)
-    private readonly jadwalPeriksaService: IJadwalPeriksaService,
+    @Inject(PasienAntrianService)
+    private readonly pasienAntrianService: IPasienAntrianService,
   ) {}
 
   async validate(
@@ -24,17 +24,17 @@ export class CheckJadwalPeriksaByIdConstraint
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     validationArguments?: ValidationArguments,
   ): Promise<boolean> {
-    const jadwalPeriksa = await this.jadwalPeriksaService.jadwalPeriksa({
+    const pasienAntrian = await this.pasienAntrianService.pasienAntrian({
       where: {
         id,
       },
     });
 
-    return jadwalPeriksa ? true : false;
+    return pasienAntrian ? true : false;
   }
 }
 
-export function CheckJadwalPeriksaById(validationOptions?: ValidationOptions) {
+export function CheckPasienAntrianById(validationOptions?: ValidationOptions) {
   // eslint-disable-next-line @typescript-eslint/ban-types
   return function (object: Object, propertyName: string) {
     registerDecorator({
@@ -42,7 +42,7 @@ export function CheckJadwalPeriksaById(validationOptions?: ValidationOptions) {
       propertyName,
       options: validationOptions,
       constraints: [],
-      validator: CheckJadwalPeriksaByIdConstraint,
+      validator: CheckPasienAntrianByIdConstraint,
     });
   };
 }

@@ -254,33 +254,21 @@ model PasienAnak {
   @@map("pasien_anaks")
 }
 
-model JadwalPeriksa {
-  id        String   @id @default(uuid()) @db.VarChar(36)
-  tgl       DateTime @db.Date
-  hari      String   @db.VarChar(10)
-  createdAt DateTime @default(now()) @map("created_at")
-  updatedAt DateTime @updatedAt @map("updated_at")
-
-  pasienAntrians PasienAntrian[]
-
-  @@map("jadwal_periksas")
-}
-
 model PasienAntrian {
   id              String        @id @default(uuid()) @db.VarChar(36)
-  status          StatusPeriksa
+  status          StatusPeriksa @default(BP)
   nomorUrut       Int           @map("nomor_urut") @db.Int
-  pasiendId       String?       @map("pasien_id") @db.VarChar(36)
-  pasiendAnakId   String?       @map("pasien_anak_id") @db.VarChar(36)
+  pasienId        String?       @map("pasien_id") @db.VarChar(36)
+  pasienAnakId    String?       @map("pasien_anak_id") @db.VarChar(36)
   jadwalPraktekId String        @map("jadwal_praktek_id") @db.VarChar(36)
-  jadwalPeriksaId String        @map("jadwal_periksa_id") @db.VarChar(36)
+  tgl             DateTime      @db.Date
+  hari            String        @db.VarChar(10)
   createdAt       DateTime      @default(now()) @map("created_at")
   updatedAt       DateTime      @updatedAt @map("updated_at")
 
   jadwalPraktek JadwalPraktek  @relation(fields: [jadwalPraktekId], references: [id], onDelete: Cascade)
-  jadwalPeriksa JadwalPeriksa  @relation(fields: [jadwalPeriksaId], references: [id], onDelete: Cascade)
-  pasien        Pasien?        @relation(fields: [pasiendId], references: [id], onDelete: Cascade)
-  pasienAnak    PasienAnak?    @relation(fields: [pasiendAnakId], references: [id], onDelete: Cascade)
+  pasien        Pasien?        @relation(fields: [pasienId], references: [id], onDelete: Cascade)
+  pasienAnak    PasienAnak?    @relation(fields: [pasienAnakId], references: [id], onDelete: Cascade)
   hasilPeriksas HasilPeriksa[]
 
 

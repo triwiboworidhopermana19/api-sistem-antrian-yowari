@@ -18,6 +18,16 @@ class OrderField {
   @IsOptional()
   @IsString()
   @IsIn(['asc', 'desc'])
+  nomorUrut?: 'asc' | 'desc';
+
+  @IsOptional()
+  @IsString()
+  @IsIn(['asc', 'desc'])
+  status?: 'asc' | 'desc';
+
+  @IsOptional()
+  @IsString()
+  @IsIn(['asc', 'desc'])
   hari?: 'asc' | 'desc';
 
   @IsOptional()
@@ -26,7 +36,7 @@ class OrderField {
   tgl?: 'asc' | 'desc';
 }
 
-export class FindManyJadwalPeriksaDto {
+export class FindManyPasienAntrianDto {
   @IsOptional()
   @IsNumber()
   @Type(() => Number)
