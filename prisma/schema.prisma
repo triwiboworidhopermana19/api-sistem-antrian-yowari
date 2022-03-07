@@ -307,7 +307,6 @@ model HasilPeriksa {
   id              String   @id @default(uuid()) @db.VarChar(36)
   catatanDokter   String   @map("catatan_dokter") @db.Text
   pasienAntrianId String   @map("pasien_antrian_id") @db.VarChar(36)
-  kartuBerobatId  String   @map("kartu_berobat_id") @db.VarChar(36)
   createdAt       DateTime @default(now()) @map("created_at")
   updatedAt       DateTime @updatedAt @map("updated_at")
 
