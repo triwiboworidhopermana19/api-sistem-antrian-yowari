@@ -15,8 +15,8 @@ import { PoliklinikModule } from './modules/poliklinik';
 import { DokterModule } from './modules/dokter';
 import { JadwalPraktekModule } from './modules/jadwal-praktek';
 import { KapasitasAntrianModule } from './modules/kapasitas-antrian';
-import { PasienAntrianModule } from './modules/pasien-antrian/pasien-antrian.module';
-import { HasilPeriksaModule } from './modules/hasil-periksa/hasil-periksa.module';
+import { PasienAntrianModule } from './modules/pasien-antrian';
+import { HasilPeriksaModule } from './modules/hasil-periksa';
 
 @Module({
   imports: [
