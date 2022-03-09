@@ -292,7 +292,6 @@ model ResepObat {
 
 model Diagnosa {
   id             String   @id @default(uuid()) @db.VarChar(36)
-  kode           String   @db.VarChar(30)
   nama           String   @db.VarChar(255)
   hasilPeriksaId String   @map("hasil_periksa_id") @db.VarChar(36)
   createdAt      DateTime @default(now()) @map("created_at")
