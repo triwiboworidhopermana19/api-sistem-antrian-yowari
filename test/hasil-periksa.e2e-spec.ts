@@ -375,7 +375,7 @@ describe('HasilPeriksaController (e2e)', () => {
     });
   });
 
-  describe('PATCH (updateJadwalPraktek)', () => {
+  describe('PATCH (updateHasilPeriksa)', () => {
     it('should update existing hasil periksa and return 200 status code', async () => {
       const response = await request(app.getHttpServer())
         .patch(`/api/hasil-periksa/${hasilPeriksaId}`)
