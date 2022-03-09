@@ -278,7 +278,7 @@ describe('DiagnosaService', () => {
   });
 
   describe('deleteDiagnosa', () => {
-    it('should delete and return deleted hasil periksa', async () => {
+    it('should delete and return deleted resep obat', async () => {
       // arrange
       mockPrismaService.diagnosa.delete.mockImplementationOnce((args) => {
         const index = diagnosas.findIndex(
@@ -312,7 +312,7 @@ describe('DiagnosaService', () => {
       });
     });
 
-    it('should not delete and return undefined when hasil periksa is not found', async () => {
+    it('should not delete and return undefined when diagnosa is not found', async () => {
       // arrange
       mockPrismaService.diagnosa.delete.mockImplementationOnce((args) => {
         const index = diagnosas.findIndex(

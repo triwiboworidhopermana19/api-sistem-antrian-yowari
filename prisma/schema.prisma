@@ -41,11 +41,6 @@ enum StatusPeriksa {
   SP
 }
 
-enum PemakaianObat {
-  SSM // Sesudah makan
-  SBM // Sebelum makan
-}
-
 model Role {
   id        String   @id @default(uuid()) @db.VarChar(36)
   namaRole  String   @unique @map("nama_role") @db.VarChar(45)
@@ -276,13 +271,13 @@ model PasienAntrian {
 }
 
 model ResepObat {
-  id             String        @id @default(uuid()) @db.VarChar(36)
-  nama           String        @db.VarChar(255)
-  anjuran        Int           @db.Int
-  pemakaian      PemakaianObat
-  hasilPeriksaId String        @map("hasil_periksa_id") @db.VarChar(36)
-  createdAt      DateTime      @default(now()) @map("created_at")
-  updatedAt      DateTime      @updatedAt @map("updated_at")
+  id             String   @id @default(uuid()) @db.VarChar(36)
+  nama           String   @db.VarChar(255)
+  anjuran        Int      @db.Int
+  pemakaian      String   @db.Text
+  hasilPeriksaId String   @map("hasil_periksa_id") @db.VarChar(36)
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
 
   hasilPeriksa HasilPeriksa @relation(fields: [hasilPeriksaId], references: [id], onDelete: Cascade)
 

@@ -18,6 +18,7 @@ import { KapasitasAntrianModule } from './modules/kapasitas-antrian';
 import { PasienAntrianModule } from './modules/pasien-antrian';
 import { HasilPeriksaModule } from './modules/hasil-periksa';
 import { DiagnosaModule } from './modules/diagnosa';
+import { ResepObatModule } from './modules/resep-obat';
 
 @Module({
   imports: [
@@ -38,6 +39,7 @@ import { DiagnosaModule } from './modules/diagnosa';
     PasienAntrianModule,
     HasilPeriksaModule,
     DiagnosaModule,
+    ResepObatModule,
   ],
   controllers: [AppController],
   providers: [AppService],
